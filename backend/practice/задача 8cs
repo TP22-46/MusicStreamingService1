@@ -1,0 +1,9 @@
+// Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+// string name = "Иванов Иван Петрович";
+// string[] result = name.Split(' ');
+// string f = result[0];
+// char i = result[1][0];
+// char o = result[2][0];
+
+// Console.WriteLine($"{f} {i}. {o}.");

@@ -1,0 +1,14 @@
+C:\Users\User\Desktop\TP_стриминговый сервис\bin\Debug\net10.0\TP_стриминговый сервис.exe
+C:\Users\User\Desktop\TP_стриминговый сервис\bin\Debug\net10.0\TP_стриминговый сервис.deps.json
+C:\Users\User\Desktop\TP_стриминговый сервис\bin\Debug\net10.0\TP_стриминговый сервис.runtimeconfig.json
+C:\Users\User\Desktop\TP_стриминговый сервис\bin\Debug\net10.0\TP_стриминговый сервис.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\bin\Debug\net10.0\TP_стриминговый сервис.pdb
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\TP_стриминговый сервис.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\TP_стриминговый сервис.AssemblyInfoInputs.cache
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\TP_стриминговый сервис.AssemblyInfo.cs
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\TP_стриминговый сервис.csproj.CoreCompileInputs.cache
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\TP_стриминговый сервис.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\refint\TP_стриминговый сервис.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\TP_стриминговый сервис.pdb
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\TP_стриминговый сервис.genruntimeconfig.cache
+C:\Users\User\Desktop\TP_стриминговый сервис\obj\Debug\net10.0\ref\TP_стриминговый сервис.dll
