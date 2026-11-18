@@ -1,4 +1,4 @@
-namespace MusicStreamingService
+namespace MusicStreamingService.Models
 {
     public class Song
     {

@@ -1,4 +1,6 @@
+using MusicStreamingService.Models;
 using Microsoft.AspNetCore.Mvc;
+using MusicStreamingService.DTOS;
 
 namespace MusicStreamingService.Controllers
 {
@@ -30,17 +32,50 @@ namespace MusicStreamingService.Controllers
             return Ok(song);
         }
         [HttpPost]
-        public IActionResult Create(Song song)
+        public IActionResult Create(SaveSongDto dto)
         {
-            if (string.IsNullOrWhiteSpace(song.Title) || string.IsNullOrWhiteSpace(song.Genre))
+            var song = new Song
+        {
+            
+        Id = _songs.Any() ? _songs.Max(s => s.Id) + 1 : 1,
+        Title = dto.Title,
+        Artist = dto.Artist,
+        Genre = dto.Genre
+        };
+        _songs.Add(song);
+
+        return Created($"/api/Songs/{song.Id}", song);
+        }
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, SaveSongDto dto)
+        {
+            var song = _songs.FirstOrDefault(s => s.Id == id);
+            if (song == null)
             {
-                return BadRequest("Нужны название трека и жанр");
+                return NotFound();
             }
 
-            song.Id = _songs.Max(s => s.Id) + 1;
-            _songs.Add(song);
+            song.Title = dto.Title;
+            song.Artist = dto.Artist;
+            song.Genre = dto.Genre;
 
-            return Created($"/api/Songs/{song.Id}", song);
+            return Ok(song);
+        }
+
+        // DELETE /api/pizzas/2
+        // Удалить пиццу по номеру.
+        // Ответы: 204, 404
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            var song = _songs.FirstOrDefault(s => s.Id == id);
+            if (song == null)
+            {
+                return NotFound();
+            }
+            _songs.Remove(song);
+
+            return NoContent();
         }
 
     }
