@@ -2,8 +2,8 @@
 node_modules/
 dist/
 .env
-bin/
-obj/
+backend\practice\MusicStreamingService\obj
+backend\practice\MusicStreamingService\bin
 *.db
 *.db-shm
 *.db-wal
