@@ -15,4 +15,9 @@ public class SaveSongDto
     [Required(ErrorMessage = "Жанр обязателен")]
     [StringLength(30, ErrorMessage = "Не длиннее 30 символов")]
     public string Genre { get; set; } = "";
+
+    [Range(1, int.MaxValue, ErrorMessage = "Укажите номер категории")]
+    public int MoodId { get; set; }
+
+    public string? CoverUrl { get; set; }
 }

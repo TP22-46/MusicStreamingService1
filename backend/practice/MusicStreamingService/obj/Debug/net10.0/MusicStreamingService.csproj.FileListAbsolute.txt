@@ -65,3 +65,12 @@ C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\
 C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\runtimes\win-arm64\native\e_sqlite3.dll
 C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
+c:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\MusicStreamingService.staticwebassets.runtime.json
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
