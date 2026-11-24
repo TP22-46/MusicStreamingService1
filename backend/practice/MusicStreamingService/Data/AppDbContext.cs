@@ -10,6 +10,7 @@ namespace MusicStreamingService.Data
         public DbSet<Song> Songs => Set<Song>();
         public DbSet<Mood> Moods => Set<Mood>();
         public DbSet<User> Users => Set<User>();
+        public DbSet<Favorite> Favorites => Set<Favorite>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -31,7 +31,7 @@ public class AuthController : ControllerBase
             .AnyAsync(u => u.Phone == dto.Phone);
 
         if (phoneTaken)
-            return Conflict("Этот телефон уже зарегистрирован");
+            return Conflict(new {message="Этот телефон уже зарегистрирован"});
 
         var user = new User
         {
@@ -62,7 +62,7 @@ public class AuthController : ControllerBase
                 user.PasswordHash, dto.Password)
                 == PasswordVerificationResult.Failed)
         {
-            return Unauthorized("Неверный телефон или пароль");
+            return Unauthorized(new { message = "Неверный телефон или пароль" });
         }
 
         return Ok(new AuthResponseDto
@@ -84,7 +84,7 @@ public class AuthController : ControllerBase
         var user = await _db.Users.FindAsync(id);
 
         if (user == null)
-            return Unauthorized();
+            return Unauthorized(new {message = "Пользователь не найден"});
 
         return Ok(ToDto(user));
     }

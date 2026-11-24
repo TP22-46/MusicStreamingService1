@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MusicStreamingService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c29d8ad7b0bdfe4ebedd3eb0beb3730f0c2bb8e9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1c43df91af655a2c507ec0a2c3b72ad95e9b7437")]
 [assembly: System.Reflection.AssemblyProductAttribute("MusicStreamingService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MusicStreamingService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
