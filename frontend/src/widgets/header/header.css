@@ -1,0 +1,82 @@
+/* Шапка сайта: липкая (остаётся наверху при прокрутке) */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 5; /* под модалками (z-index: 10), но над контентом */
+  background-color: var(--color-card);
+  box-shadow: var(--shadow);
+}
+
+.app-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.app-header__logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.app-header__nav {
+  display: flex;
+  gap: 16px;
+  flex-grow: 1; /* прижимает блок авторизации к правому краю */
+}
+
+.app-header__nav a,
+.app-header__mobile-nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.app-header__nav a:hover,
+.app-header__mobile-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* NavLink ставит класс active на ссылку текущей страницы */
+.app-header__nav a.active,
+.app-header__mobile-nav a.active {
+  color: var(--color-accent);
+}
+
+/* Бургер-кнопка: на десктопе скрыта */
+.app-header__burger {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+/* Выпадающая панель бургер-меню */
+.app-header__mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid #f0e2d0;
+}
+
+
+/* ≤768px: десктопная навигация прячется, появляется бургер */
+@media (max-width: 768px) {
+  .app-header__nav {
+    display: none; /* навигация переезжает в бургер-панель */
+  }
+
+  .app-header__burger {
+    display: block;
+    margin-left: auto; /* прижимает ☰ к правому краю */
+  }
+}

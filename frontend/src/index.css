@@ -1,0 +1,28 @@
+
+:root {
+  --color-bg: #fdf6ec;
+  --color-accent: #e2571e;
+  --color-accent-dark: #c44a16;
+  --color-text: #2d1b0e;
+  --color-text-muted: #8a7462;
+  --color-card: #ffffff;
+  --color-danger: #c0392b;
+  --radius: 16px;
+  --shadow: 0 4px 16px rgba(45, 27, 14, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
