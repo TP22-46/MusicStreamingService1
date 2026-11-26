@@ -1,0 +1,71 @@
+/* Карточка пиццы: белая, со скруглением и мягкой тенью (по SPEC) */
+.pizza-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden; /* чтобы картинка не вылезала за скруглённые углы */
+  display: flex;
+  flex-direction: column;
+}
+
+.pizza-card__image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover; /* картинка заполняет блок без искажения пропорций */
+  display: block;
+}
+
+/* Заглушка для пустого/битого imageUrl: тёплый градиент + emoji */
+.pizza-card__placeholder {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  background: linear-gradient(135deg, #f9e4c8, #f6cfa5);
+}
+
+.pizza-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pizza-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pizza-card__name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.pizza-card__price {
+  font-weight: 700;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.pizza-card__description {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  flex-grow: 1; /* прижимает кнопки к низу карточки при разной длине текста */
+}
+
+.pizza-card__unavailable {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.pizza-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}

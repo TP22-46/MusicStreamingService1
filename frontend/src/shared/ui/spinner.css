@@ -1,0 +1,21 @@
+/* Кольцо-спиннер: прозрачный круг с цветным верхним сегментом, который крутится */
+.spinner {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.spinner__ring {
+  width: 44px;
+  height: 44px;
+  border: 4px solid rgba(226, 87, 30, 0.2);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

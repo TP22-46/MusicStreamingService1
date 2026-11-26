@@ -1,0 +1,29 @@
+/* Поле ввода с подписью: подпись сверху, поле на всю ширину формы */
+.text-input {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.text-input__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.text-input__field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e3d5c3;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: #fff;
+}
+
+/* Акцентная рамка при фокусе — видно, куда вводишь */
+.text-input__field:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}

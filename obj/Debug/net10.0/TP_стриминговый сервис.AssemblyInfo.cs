@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TP_стриминговый сервис")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ad673b9abaffe59e5f7a3115fe577430736194f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ea2dc5f801a48a7e36dee1d2dc0103f4a305a890")]
 [assembly: System.Reflection.AssemblyProductAttribute("TP_стриминговый сервис")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TP_стриминговый сервис")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
