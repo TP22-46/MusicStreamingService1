@@ -1,0 +1,6 @@
+.add-to-cart__error {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--color-danger);
+}

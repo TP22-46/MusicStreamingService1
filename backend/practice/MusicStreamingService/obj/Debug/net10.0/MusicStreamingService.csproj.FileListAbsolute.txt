@@ -74,3 +74,4 @@ C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\
 C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\User\Desktop\TP_стриминговый сервис\backend\practice\MusicStreamingService\obj\Debug\net10.0\MusicStreamingService.sourcelink.json

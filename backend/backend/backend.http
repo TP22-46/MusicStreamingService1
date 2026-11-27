@@ -1,0 +1,36 @@
+# Быстрые проверки API (открывается расширением REST Client / Rider).
+# Порт совпадает с Program.cs — http://localhost:5000.
+@host = http://localhost:5000
+
+### Список всех пицц
+GET {{host}}/api/pizzas
+
+### Одна пицца по Id
+GET {{host}}/api/pizzas/1
+
+### Создать пиццу
+POST {{host}}/api/pizzas
+Content-Type: application/json
+
+{
+  "name": "Диабло",
+  "description": "Пепперони, халапеньо, томатный соус",
+  "price": 590,
+  "imageUrl": "",
+  "isAvailable": true
+}
+
+### Обновить пиццу
+PUT {{host}}/api/pizzas/1
+Content-Type: application/json
+
+{
+  "name": "Маргарита XL",
+  "description": "Томатный соус, моцарелла, базилик",
+  "price": 500,
+  "imageUrl": "",
+  "isAvailable": true
+}
+
+### Удалить пиццу
+DELETE {{host}}/api/pizzas/1
