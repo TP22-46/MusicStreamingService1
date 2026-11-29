@@ -1,0 +1,6 @@
+import {useState,type FormEvent} from 'react'
+import {useLazyGetPokemonQuery} from '../../../entities/pokemon/api/pokemon-api'
+import {PokemonCard} from '../../../entities/pokemon/ui/pokemon-card'
+import {AsyncPanel} from '../../../shared/ui/async-panel'
+import {Button} from '../../../shared/ui/button'
+export function SearchPage(){const [query,setQuery]=useState('');const [trigger,q]=useLazyGetPokemonQuery();function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const key=query.trim().toLowerCase();if(key)trigger(key)}return <><div className="page-heading"><div><h1>Поиск</h1><p>Введите точное имя латиницей или числовой ID.</p></div></div><form className="form-panel" onSubmit={submit}><label htmlFor="pokemon-query">Имя или ID</label><div className="form-row"><input id="pokemon-query" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Например, pikachu или 25"/><Button type="submit">Найти</Button></div></form><AsyncPanel view={q.isUninitialized?{status:'idle',message:'Здесь появится результат поиска.'}:q.isFetching?{status:'loading'}:q.isError?{status:'error',message:'Покемон не найден.'}:q.data?{status:'ready',data:q.data}:{status:'empty'} } onRetry={q.refetch}>{pokemon=><PokemonCard pokemon={pokemon}/>}</AsyncPanel></>}

@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практикум по фронтенду на PokéAPI</title>
+<style>
+:root{color-scheme:light;--bg:#f2f5f4;--card:#fff;--dark:#143b3c;--ink:#172626;--muted:#425b5c;--line:#d1e1df;--accent:#14656a;--tint:#e6f3ef;font:100%/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg)}
+.wrap{width:min(calc(100% - 2rem),71rem);margin-inline:auto}
+header{padding:clamp(2rem,6vw,4.1rem) 0;background:var(--dark);color:#fff}
+header p{max-width:69ch;color:#d8eeea;font-size:1.06rem;margin:.8rem 0 0}
+h1,h2,h3{line-height:1.17}
+h1{font-size:clamp(2.12rem,5.5vw,4rem);letter-spacing:-.045em;margin:0}
+h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.025em;margin:0 0 .68rem}
+h3{font-size:1.04rem;margin:.98rem 0 .45rem}
+p{margin:.5rem 0}
+a{color:var(--accent);text-underline-offset:.16em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:.17rem solid #a24514;outline-offset:.15rem}
+nav{margin:1rem 0}
+nav ul{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}
+nav li+li{margin:0}
+nav a{display:block;padding:.28rem .58rem;border:1px solid var(--line);background:var(--card);border-radius:.42rem;font-size:.88rem}
+section{background:var(--card);border:1px solid var(--line);margin:1rem 0;padding:clamp(1rem,3.2vw,1.9rem);border-radius:.85rem;scroll-margin-top:1rem}
+main{padding-bottom:2rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem clamp(.85rem,3.5vw,2rem);align-items:start}
+.grid>*{min-width:0}
+ul,ol{padding-left:1.22rem;margin:.45rem 0 .63rem}
+li+li{margin-top:.35rem}
+.panel{background:var(--tint);padding:.75rem .9rem;border-radius:.46rem}
+.panel h3:first-child{margin-top:0}
+.small{font-size:.91rem;color:var(--muted)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+:not(pre)>code{font-size:.87em;background:#edf4f1;padding:.06em .24em;border-radius:.2rem;overflow-wrap:anywhere}
+pre{margin:.55rem 0 0;padding:.72rem .8rem;border:1px solid var(--line);border-radius:.43rem;background:#f2f7f5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem;line-height:1.48}
+details{border:1px solid var(--line);border-radius:.45rem;margin-top:.75rem;padding:.55rem .7rem}
+summary{cursor:pointer;font-weight:690;color:var(--accent)}
+button{font:inherit;color:var(--accent);font-weight:650;border:1px solid var(--line);border-radius:.35rem;background:var(--card);cursor:pointer;padding:.25rem .54rem}
+button:hover{background:var(--tint)}
+.copy{margin-top:.58rem;display:flex;flex-wrap:wrap;gap:.35rem .65rem;align-items:center;font-size:.88rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.45rem .48rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere;font-size:.91rem}
+thead th{background:var(--tint)}
+.guide-entry{border-top:1px solid var(--line);scroll-margin-top:1rem;margin-top:1.2rem;padding-top:.22rem}
+.source{margin-top:.85rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer{text-align:right}
+@media(max-width:750px){.wrap{width:calc(100% - 1.2rem)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media print{header{background:#fff;color:#000;padding:.4rem 0}header p{color:#222}.wrap{width:100%}nav,.copy,footer{display:none}section{border:0;border-top:1px solid #aaa;padding:.48rem 0}h2,h3{break-after:avoid}pre,tr{break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+  <h1>Фронтенд-практикум на PokéAPI</h1>
+  <p>Перенесите архитектуру учебной пиццерии на другой предметный пример. Соберите каталог с поиском, карточкой и подборкой, а затем проверьте, как интерфейс ведёт себя при сбоях, запоздавших ответах и восстановлении данных.</p>
+</div></header>
+<main class="wrap">
+<nav aria-label="Оглавление"><ul>
+  <li><a href="#starter">Готовый шаблон</a></li><li><a href="#start">Как начать</a></li><li><a href="#guide">Гайд и примеры</a></li><li><a href="#architecture">Каркас пиццерии</a></li><li><a href="#catalog">1. Пагинация</a></li><li><a href="#search">2. Поиск</a></li>
+  <li><a href="#details">3. Карточка</a></li><li><a href="#saved">4. Подборка</a></li><li><a href="#compare">5. Сравнение</a></li>
+  <li><a href="#qa">6. Приёмка</a></li><li><a href="#bonus">Бонус. Мутация</a></li><li><a href="#tests">Тесты JavaScript</a></li>
+</ul></nav>
+
+<section id="starter" aria-labelledby="starter-title">
+<h2 id="starter-title">Работа с готовым шаблоном</h2>
+<div class="grid">
+<div>
+  <p>Распакуйте <code>pokeapi-starter.zip</code>, откройте папку <code>pokeapi-starter</code> в редакторе и выполните команды в её терминале.</p>
+  <pre><code>npm ci
+npm run dev</code></pre>
+  <p>Откройте адрес из терминала. Пункт «Гайд» в шапке открывает эту страницу. В каталоге пока есть демонстрационные данные. По мере работы заменяйте их результатами ваших запросов.</p>
+</div>
+<aside class="panel">
+  <h3>Что уже подключено</h3>
+  <ul>
+    <li>Шапка, подвал, навигация и все маршруты.</li>
+    <li>Карточки, форма поиска, таблица сравнения и мобильная вёрстка.</li>
+    <li><code>Provider</code>, store, типизированные хуки и API-основа.</li>
+    <li>Типы ответа API, тесты функций и тестовые ответы для сбоев.</li>
+  </ul>
+</aside>
+</div>
+<h3>С чего начать читать код</h3>
+<ol>
+  <li>Откройте <code>src/app/app.tsx</code> и пройдите по ссылкам в шапке. Сопоставьте адрес, страницу и её файл.</li>
+  <li>Откройте <code>src/entities/pokemon/api/pokemon-api.ts</code>. Здесь будут endpoints. Импорты из <code>shared</code> направлены так же, как в пиццерии.</li>
+  <li>Начните с <code>TODO 1</code> в файле API и каталоге. Сначала добейтесь рабочего запроса первой страницы, затем подключите перелистывание.</li>
+</ol>
+<details><summary>Как передать состояние запроса в готовый интерфейс</summary>
+  <p><code>AsyncPanel</code> уже рисует загрузку, ошибку, пустой экран или результат. Сформируйте объект <code>view</code> из результата вашего хука. Пример для обычного списка:</p>
+  <pre><code>const view: AsyncView&lt;string[]&gt; = {
+  status: 'ready',
+  data: ['Первый элемент', 'Второй элемент'],
+}</code></pre>
+  <p>В JSX передайте <code>view</code> через пропс и укажите, как показывать успешный ответ. В каталоге готовая функция-ребёнок вызывает <code>PokemonList</code>. При <code>status: 'error'</code> панель может показать <code>onRetry</code>. Для пустого ответа используйте <code>status: 'empty'</code> с текстом для посетителя.</p>
+</details>
+<details><summary>Как проверять функции по одной</summary>
+  <p>В <code>checks/poke-logic.mjs</code> есть заготовки пяти функций. Заполните текущую и запустите её тест, например так:</p>
+  <pre><code>node --test --test-name-pattern="неполная страница" checks/poke-logic.test.mjs</code></pre>
+  <p><code>npm run test:logic</code> запускает все тесты. Заглушки <code>TODO</code> дают ожидаемые ошибки, пока функция не написана. После успешного теста перенесите функцию в <code>pokemon.logic.ts</code> рядом с моделью либо в модель подборки и добавьте типы параметров и результата.</p>
+</details>
+<h3>Основные точки изменений</h3>
+<table>
+  <thead><tr><th scope="col">Задача</th><th scope="col">Начните с файла</th><th scope="col">Первый результат</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#catalog">1. Пагинация</a></td><td><code>entities/pokemon/api/pokemon-api.ts</code>, затем <code>pages/catalog/ui/catalog-page.tsx</code></td><td>Каталог показывает первую страницу из API.</td></tr>
+    <tr><td><a href="#search">2. Поиск</a></td><td><code>pages/search/ui/search-page.tsx</code></td><td>Форма отправляет один корректный запрос.</td></tr>
+    <tr><td><a href="#details">3. Карточка</a></td><td><code>entities/pokemon/model</code> и <code>pages/pokemon/ui/pokemon-page.tsx</code></td><td>Открытая карточка использует модель из API.</td></tr>
+    <tr><td><a href="#saved">4. Подборка</a></td><td><code>entities/picked/model</code>, затем <code>app/model/store.ts</code></td><td>Клик по карточке меняет число в шапке.</td></tr>
+    <tr><td><a href="#compare">5. Сравнение</a></td><td><code>pages/compare/ui/compare-page.tsx</code></td><td>Для каждого выбранного ID появляется строка.</td></tr>
+    <tr><td><a href="#qa">6. Приёмка</a></td><td><code>checks/poke-race.ts</code> и <code>checks/poke-compare.ts</code></td><td>Сбой воспроизводится на подставных ответах.</td></tr>
+  </tbody>
+</table>
+<p class="small">Пути в таблице указаны относительно <code>src</code>, файлы <code>checks</code> находятся в корне проекта.</p>
+</section>
+
+<section id="start" aria-labelledby="start-title">
+<h2 id="start-title">От воркшопа к одному проекту</h2>
+<div class="grid">
+<div>
+  <p>Начните с <a href="#starter">готового шаблона</a> или со своего каркаса React + TypeScript на Vite. Подключите первый запрос примерно так, как в пиццерии подключено меню. Для задач, в которых важна логика данных, сначала напишите небольшую функцию в <code>poke-logic.mjs</code>. После проверки перенесите её в <code>.ts</code> и подключите к интерфейсу.</p>
+  <p>По ходу работы откройте соответствующий файл пиццерии. Найдите в нём место, где происходит нужное действие, и объясните, что сыграет ту же роль в вашем проекте. Пути ниже указаны от <code>full-stack-template/frontend/src</code>.</p>
+</div>
+<aside class="panel">
+  <h3>Что получает пользователь</h3>
+  <p>Он листает каталог, ищет запись по имени или ID, открывает карточку, собирает подборку и сравнивает выбранные записи.</p>
+  <h3>Как проходить</h3>
+  <p>Первый результат — каркас и задачи 1–3. Затем добавьте общий слайс с подборкой и сравнение. На проверке преподаватель меняет один из ответов API или условие задачи. Бонусная мутация подойдёт после практики с запросами.</p>
+  <h3>Что добавится поверх пиццерии</h3>
+  <p>Серверная пагинация, воспроизводимая гонка ответов, преобразование DTO, проверка версии сохранённых данных и частичный сбой при сравнении.</p>
+  <p class="small">Пользуйтесь слайдами и документацией. Реализацию и правку на сдаче делайте сами.</p>
+</aside>
+</div>
+<p class="source">Источники <a href="https://pokeapi.co/v2">PokéAPI v2</a> и <a href="https://redux.js.org/toolkit/rtk-query/usage/queries">запросы RTK Query</a>.</p>
+</section>
+
+<section id="architecture" aria-labelledby="architecture-title">
+<h2 id="architecture-title">Обязательный каркас из пиццерии</h2>
+<p>В готовом шаблоне каркас уже настроен. Откройте перечисленные файлы и сравните их с пиццерией. Если начинаете с пустого проекта, соберите его по этим шагам.</p>
+<div class="grid">
+<div>
+  <ol>
+    <li>В <code>app/app.tsx</code> используйте <code>createBrowserRouter</code> и <code>RouterProvider</code>. Добавьте маршруты <code>/</code>, <code>/search</code>, <code>/pokemon/:key</code> и <code>/compare</code> как дочерние маршруты <code>Layout</code>. В <code>widgets/layout/ui/layout.tsx</code> поместите <code>Outlet</code> между шапкой и подвалом. Для ещё не готовой страницы достаточно заголовка.</li>
+    <li>В <code>shared/api/base-api.ts</code> настройте один <code>createApi</code> с <code>fetchBaseQuery</code> и базовым адресом <code>https://pokeapi.co/api/v2/</code>. В <code>entities/pokemon/api/pokemon-api.ts</code> добавляйте запросы к нему через <code>baseApi.injectEndpoints</code>.</li>
+    <li>В <code>app/model/store.ts</code> соберите <code>combineReducers</code> и <code>configureStore</code>. Подключите <code>[baseApi.reducerPath]: baseApi.reducer</code> и <code>getDefaultMiddleware().concat(baseApi.middleware)</code>. В <code>app/main.tsx</code> оберните <code>App</code> в <code>Provider</code>.</li>
+    <li>По образцу проекта объявите <code>RootState</code> и <code>AppDispatch</code> в <code>store.ts</code> через <code>declare global</code>. В <code>shared/lib/store/hooks.ts</code> определите <code>useAppSelector</code> и <code>useAppDispatch</code> через <code>withTypes</code>. Они понадобятся в задаче с подборкой.</li>
+  </ol>
+</div>
+<aside class="panel">
+  <h3>Как разложить код</h3>
+  <ul>
+    <li><code>app</code> — маршруты, store и запуск.</li>
+    <li><code>pages</code> — каталог, поиск, детали и сравнение.</li>
+    <li><code>widgets</code> — layout и список, который собирает карточки и действия.</li>
+    <li><code>features</code> — действие пользователя, например кнопка выбора.</li>
+    <li><code>entities</code> — модель записи, её карточка и запросы, а также слайс подборки.</li>
+    <li><code>shared</code> — API-основа, типизированные хуки и общие <code>Button</code> и <code>Spinner</code>.</li>
+  </ul>
+  <p class="small">При проверке проследите, что общий код <code>shared</code> не импортирует <code>app</code>, а карточка сущности получает действие от виджета через props.</p>
+</aside>
+</div>
+<details><summary>Что открыть в пиццерии</summary>
+  <ul>
+    <li><code>app/app.tsx</code> и <code>widgets/layout/ui/layout.tsx</code> — вложенные маршруты и <code>Outlet</code>.</li>
+    <li><code>app/main.tsx</code>, <code>app/model/store.ts</code> и <code>shared/lib/store/hooks.ts</code> — один <code>Provider</code>, store и типизированные хуки.</li>
+    <li><code>shared/api/base-api.ts</code> и <code>entities/pizza/api/pizza-api.ts</code> — где создаётся API и где в него добавляются запросы.</li>
+  </ul>
+</details>
+<p class="source"><a href="https://redux.js.org/toolkit/rtk-query/usage/code-splitting">RTK Query · injectEndpoints</a> · <a href="https://feature-sliced.design/ru/docs/reference/layers">FSD · слои</a>.</p>
+</section>
+
+<section id="guide" aria-labelledby="guide-title">
+<h2 id="guide-title">Гайд с примерами перед заданиями</h2>
+<p>Откройте один пример, запустите его и измените одно значение. Затем вернитесь к заданию и примените тот же приём со своими данными.</p>
+
+<div class="guide-entry" id="guide-request">
+<h3>Первый запрос от API до страницы</h3>
+<div class="grid">
+<div>
+  <ol>
+    <li>Откройте <a href="https://pokeapi.co/api/v2/type/?limit=1">запрос списка типов</a> в браузере. В ответе найдите массив <code>results</code> и поле <code>name</code> первого элемента. Схема ответа есть в <a href="https://pokeapi.co/v2/openapi/operations/type_list">документации PokéAPI</a>.</li>
+    <li>Если Redux ещё не подключён, запустите <code>npm install @reduxjs/toolkit react-redux</code>. Откройте заготовку с базовым API и store. Если эти файлы уже есть, сверяйте содержимое с заготовкой и добавляйте недостающее в них.</li>
+    <li>Подключите временный компонент <code>TypeExample</code> на главной. По результату запроса он должен показать имя одного типа. В DevTools → Network проверьте путь и параметр <code>limit=1</code>.</li>
+  </ol>
+</div>
+<aside class="panel">
+  <h3>Куда смотреть в пиццерии</h3>
+  <p><code>shared/api/base-api.ts</code> задаёт общий адрес. <code>entities/pizza/api/pizza-api.ts</code> добавляет запросы. <code>pages/menu-page/ui/menu-page.tsx</code> показывает результат и ошибку.</p>
+  <p><strong>Перенос в задачу.</strong> Для каталога вам понадобится весь <code>results</code> и данные пагинации. Пример ниже выводит только одно имя, чтобы было проще проследить путь данных.</p>
+</aside>
+</div>
+<details><summary>Подключение baseApi и store</summary>
+  <p>В <code>src/shared/api/base-api.ts</code> задайте общий адрес API. <code>endpoints: () =&gt; ({})</code> оставляет место для запросов сущностей.</p>
+  <pre tabindex="0"><code data-example="base-api.ts">import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+
+export const baseApi = createApi({
+  reducerPath: 'api',
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://pokeapi.co/api/v2/' }),
+  endpoints: () =&gt; ({}),
+})</code></pre>
+  <p>В <code>src/app/model/store.ts</code> подключите редьюсер для кэша и middleware для работы запросов.</p>
+  <pre tabindex="0"><code data-example="store.ts">import { combineReducers, configureStore } from '@reduxjs/toolkit'
+import { baseApi } from '../../shared/api/base-api'
+
+const rootReducer = combineReducers({
+  [baseApi.reducerPath]: baseApi.reducer,
+})
+
+export const store = configureStore({
+  reducer: rootReducer,
+  middleware: getDefaultMiddleware =&gt;
+    getDefaultMiddleware().concat(baseApi.middleware),
+})
+
+declare global {
+  type RootState = ReturnType&lt;typeof store.getState&gt;
+  type AppDispatch = typeof store.dispatch
+}</code></pre>
+  <p>В точке входа импортируйте <code>Provider</code> из <code>react-redux</code> и свой <code>store</code>. В дереве передайте <code>&lt;Provider store={store}&gt;&lt;App /&gt;&lt;/Provider&gt;</code>. Оставьте существующие <code>Layout</code> и роутер внутри <code>App</code>.</p>
+</details>
+
+<details><summary>Пример запроса и преобразования ответа</summary>
+  <p>Файл <code>src/entities/pokemon/api/type-example-api.ts</code>. В <code>build.query&lt;string | null, void&gt;</code> первый тип описывает результат после преобразования, второй — аргумент хука. <code>void</code> означает, что этот запрос вызывается без аргумента.</p>
+  <div class="copy"><button type="button">Копировать пример запроса</button><span role="status"></span></div>
+  <pre tabindex="0"><code data-example="type-example-api.ts">import { baseApi } from '../../../shared/api/base-api'
+
+type TypeListResponse = {
+  results: { name: string }[]
+}
+
+const typeExampleApi = baseApi.injectEndpoints({
+  endpoints: build =&gt; ({
+    getTypeExample: build.query&lt;string | null, void&gt;({
+      query: () =&gt; ({ url: 'type/', params: { limit: 1 } }),
+      transformResponse: (response: TypeListResponse) =&gt;
+        response.results[0]?.name ?? null,
+    }),
+  }),
+})
+
+export const { useGetTypeExampleQuery } = typeExampleApi</code></pre>
+  <p class="small">Сначала <code>query</code> описывает HTTP-запрос. После ответа <code>transformResponse</code> выбирает удобное для интерфейса значение. Оно попадёт в <code>data</code> хука. <a href="https://redux.js.org/toolkit/rtk-query/usage/customizing-queries#customizing-query-responses-with-transformresponse">RTK Query · transformResponse</a>.</p>
+</details>
+<details><summary>Пример экрана с загрузкой, ошибкой и результатом</summary>
+  <p>Файл <code>src/pages/catalog/ui/type-example.tsx</code>. Импортируйте <code>TypeExample</code> в компонент главной страницы и временно покажите его.</p>
+  <div class="copy"><button type="button">Копировать пример экрана</button><span role="status"></span></div>
+  <pre tabindex="0"><code data-example="type-example.tsx">import { useGetTypeExampleQuery } from '../../../entities/pokemon/api/type-example-api'
+
+export function TypeExample() {
+  const { data, isLoading, isError, refetch } = useGetTypeExampleQuery()
+
+  if (isLoading) return &lt;p&gt;Загружаем…&lt;/p&gt;
+
+  if (isError) {
+    return (
+      &lt;div role="alert"&gt;
+        &lt;p&gt;Не удалось получить список типов.&lt;/p&gt;
+        &lt;button type="button" onClick={() =&gt; refetch()}&gt;Повторить&lt;/button&gt;
+      &lt;/div&gt;
+    )
+  }
+
+  return &lt;p&gt;{data ?? 'Список пуст'}&lt;/p&gt;
+}</code></pre>
+  <p class="small">Измените запрос на неверный путь в учебной копии, посмотрите ветку с ошибкой, затем восстановите адрес. Чтобы проверить повтор после временного сбоя, выключите сеть с незагруженным запросом, включите её и нажмите кнопку.</p>
+</details>
+<p class="source"><a href="https://redux.js.org/toolkit/tutorials/rtk-query">RTK Query · подключение сервиса</a> · <a href="https://redux.js.org/toolkit/rtk-query/usage/queries">RTK Query · поля результата</a>.</p>
+</div>
+
+<div class="guide-entry" id="guide-arrays">
+<h3>Как преобразовывать данные на JavaScript</h3>
+<p>Сначала запустите операции на маленьком массиве. Для вывода строк подойдёт <code>map</code>, для отбора нескольких элементов — <code>filter</code>, для поиска одного — <code>find</code>.</p>
+<details><summary>Пример с массивом рассказов</summary>
+  <div class="copy"><button type="button">Копировать пример массивов</button><span role="status"></span></div>
+  <pre tabindex="0"><code data-example="reading-list.mjs">const stories = [
+  { title: 'Черновик', pages: 0, priority: 2 },
+  { title: 'Завершённый рассказ', pages: 12, priority: 1 },
+]
+
+console.log(stories.map(story =&gt; story.title))
+// ['Черновик', 'Завершённый рассказ']
+
+console.log(stories.filter(story =&gt; story.pages &gt; 0).length)
+// 1
+
+const draftPages = stories.find(story =&gt; story.title === 'Черновик')?.pages
+console.log(draftPages ?? 'Нет данных')
+// 0
+
+const ordered = [...stories].sort((a, b) =&gt; a.priority - b.priority)
+console.log(ordered[0].title, stories[0].title)
+// Завершённый рассказ Черновик</code></pre>
+</details>
+<p>Перенесите принцип на карточку. Ищите характеристику по имени, сохраните значение <code>0</code> и меняйте порядок копии массива. Для пагинации сначала посчитайте на бумаге пример с пропущенными 12 записями и двумя полученными: это позиции 13 и 14.</p>
+</div>
+
+<div class="guide-entry" id="guide-submit">
+<h3>Запрос по кнопке и запоздавший ответ</h3>
+<p>Откройте в пиццерии <code>pages/track-order-page/ui/track-order-page.tsx</code>. Текст поля хранится в <code>useState</code>. <code>handleSubmit</code> проверяет номер и вызывает <code>trigger(orderNumber)</code> только после отправки формы.</p>
+<details><summary>Сокращённый фрагмент формы заказа</summary>
+  <pre tabindex="0"><code>const [findOrder] = useLazyGetOrderByIdQuery()
+
+function handleSubmit(event: FormEvent&lt;HTMLFormElement&gt;) {
+  event.preventDefault()
+  const orderId = Number(inputValue)
+
+  if (Number.isInteger(orderId) &amp;&amp; orderId &gt; 0) {
+    findOrder(orderId)
+  }
+}</code></pre>
+  <p>В примере <code>inputValue</code> уже создан в компоненте, а <code>FormEvent</code> импортируется из React как тип. В каталоге примените свою нормализацию имени и ID перед вызовом lazy-хука.</p>
+</details>
+<p>Представьте, что вы отправили A, а затем B. Пока B загружается, предыдущий результат может оставаться в <code>data</code>. Чтобы экран показывал только ответ для текущего аргумента, используйте <code>currentData</code>. В задаче 6 можно вручную завершить B, а затем A и проверить интерфейс.</p>
+<p class="source"><a href="https://redux.js.org/toolkit/rtk-query/api/created-api/hooks#uselazyquery">RTK Query · trigger и результат lazy-хука</a>.</p>
+</div>
+
+<div class="guide-entry" id="guide-redux">
+<h3>Общее состояние и сохранение после перезагрузки</h3>
+<div class="grid">
+<div>
+  <p>В пиццерии корзина записывает номер заказа, а страница отслеживания читает его через селектор. По той же схеме кнопка выбора меняет подборку, а шапка показывает счётчик.</p>
+  <p>Для первого опыта передайте через Redux режим отображения <code>list</code> или <code>grid</code>. Здесь видно одно действие, одно поле и один селектор. Потом примените схему к массиву ID.</p>
+</div>
+<aside class="panel">
+  <h3>Три места для данных</h3>
+  <ul>
+    <li><code>useState</code> — текст, который сейчас вводят в форму.</li>
+    <li>Redux-слайс — состояние, которое читают несколько экранов.</li>
+    <li>RTK Query — ответ сервера и статус запроса.</li>
+  </ul>
+  <p>Для восстановления после перезагрузки сохраняйте нужный фрагмент в <code>localStorage</code>.</p>
+</aside>
+</div>
+<details><summary>Пример действий и чтения общего режима</summary>
+  <p>Файл <code>src/entities/view-mode/model/view-mode.slice.ts</code>. Добавьте <code>viewMode: viewModeReducer</code> в корневой редьюсер store, если хотите запустить пример.</p>
+  <pre tabindex="0"><code data-example="view-mode.slice.ts">import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+
+type Mode = 'list' | 'grid'
+const initialState: { mode: Mode } = { mode: 'list' }
+
+const viewModeSlice = createSlice({
+  name: 'viewMode',
+  initialState,
+  reducers: {
+    setMode(state, action: PayloadAction&lt;Mode&gt;) {
+      state.mode = action.payload
+    },
+  },
+})
+
+export const { setMode } = viewModeSlice.actions
+export const viewModeReducer = viewModeSlice.reducer</code></pre>
+  <p>В <code>src/shared/lib/store/hooks.ts</code> по образцу пиццерии:</p>
+  <pre tabindex="0"><code data-example="hooks.ts">import { useDispatch, useSelector } from 'react-redux'
+
+export const useAppDispatch = useDispatch.withTypes&lt;AppDispatch&gt;()
+export const useAppSelector = useSelector.withTypes&lt;RootState&gt;()</code></pre>
+  <p>Теперь один компонент может отправить действие <code>dispatch(setMode('grid'))</code> при клике, а другой — прочитать <code>useAppSelector(state =&gt; state.viewMode.mode)</code>.</p>
+</details>
+<details><summary>Пример чтения JSON из localStorage</summary>
+  <pre tabindex="0"><code data-example="read-theme.mjs">function readTheme() {
+  try {
+    const raw = localStorage.getItem('demo-theme')
+    if (raw === null) return 'light'
+
+    const parsed = JSON.parse(raw)
+    return parsed?.theme === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
+}</code></pre>
+  <p>Проверьте значение <code>{"theme":"dark"}</code>, отсутствующий ключ и повреждённую строку <code>{broken</code>. Для подборки добавьте проверку версии, типа массива и каждого ID. Чтение и запись вынесите за пределы редьюсера.</p>
+</details>
+<p class="source"><a href="https://redux.js.org/tutorials/quick-start">Redux · слайс и селектор</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN · localStorage</a>.</p>
+</div>
+
+<div class="guide-entry" id="guide-errors">
+<h3>Когда один из запросов завершился ошибкой</h3>
+<p>Проверяйте состояние каждой строки сравнения отдельно. Для упражнения на промисы запустите два независимых запроса на подставных данных. <code>Promise.allSettled</code> даст по результату на каждый промис в порядке исходного массива.</p>
+<details><summary>Пример с двумя отчётами</summary>
+  <pre tabindex="0"><code data-example="reports.mjs">const reportIds = ['morning', 'evening']
+
+const results = await Promise.allSettled([
+  Promise.resolve({ count: 12 }),
+  Promise.reject(new Error('Отчёт недоступен')),
+])
+
+results.forEach((result, index) =&gt; {
+  const id = reportIds[index]
+  if (result.status === 'fulfilled') {
+    console.log(id, result.value.count)
+  } else {
+    console.log(id, 'Ошибка')
+  }
+})
+// morning 12
+// evening Ошибка</code></pre>
+</details>
+<p>В интерфейсе примените этот принцип к отдельным строкам. После сбоя оставьте успешные результаты на экране и дайте повторить только запрос из строки с ошибкой.</p>
+<details><summary>Куда смотреть, если не получилось</summary>
+  <ul>
+    <li><strong>Запроса нет в Network.</strong> Проверьте, смонтирован ли компонент с хуком. Для lazy-запроса убедитесь, что вызывается <code>trigger</code>.</li>
+    <li><strong>Redux не виден компоненту.</strong> Найдите <code>Provider</code> и проверьте, что нужный компонент находится внутри его дерева.</li>
+    <li><strong>При успехе карточка пустая.</strong> Сравните JSON ответа с моделью после <code>transformResponse</code> и проверьте поля в JSX.</li>
+    <li><strong>После F5 подборка пустая.</strong> Проверьте значение ключа в DevTools → Application → Local Storage и результат функции чтения.</li>
+  </ul>
+</details>
+<p class="source"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled">MDN · Promise.allSettled</a>.</p>
+</div>
+
+<div class="guide-entry" id="guide-tags">
+<h3>Как мутация обновляет экран через тег</h3>
+<p>Откройте <code>entities/cart/api/cart-api.ts</code> в пиццерии. Запрос <code>getCart</code> помечает свой ответ тегом <code>Cart</code>. Мутация <code>addToCart</code> инвалидирует тот же тег. Когда панель корзины подписана на этот ответ, RTK Query повторяет запрос, а панель получает свежие данные.</p>
+<details><summary>Две настройки из API корзины</summary>
+  <pre tabindex="0"><code>// В описании getCart
+providesTags: ['Cart']
+
+// В описании addToCart
+invalidatesTags: ['Cart']</code></pre>
+  <p>Попросите соседа найти компонент, который читает результат. Затем перенесите принцип в бонус с заметками. В нём тег включает ID записи, поэтому сохранение одной заметки обновляет её запрос.</p>
+</details>
+<p class="source"><a href="https://redux.js.org/toolkit/rtk-query/usage/automated-refetching">RTK Query · обновление запросов по тегам</a>.</p>
+</div>
+</section>
+
+<section id="catalog" aria-labelledby="catalog-title">
+<h2 id="catalog-title">1. Каталог с серверной пагинацией</h2>
+<p class="small">Перед работой <a href="#guide-request">запустите первый запрос из гайда</a>.</p>
+<div class="grid">
+<div>
+  <p>Пользователь листает каталог по 12 записей и видит, сколько элементов есть всего.</p>
+  <ol>
+    <li>Опишите в <code>pokemon-api.ts</code> запрос <code>getPokemonPage</code> через <code>build.query</code>. Первая страница использует <code>GET /api/v2/pokemon/?limit=12&amp;offset=0</code>. Из ответа возьмите <code>results</code>, <code>count</code>, <code>next</code> и <code>previous</code>. Для списка нужны только имя и ссылка ресурса.</li>
+    <li>Храните <code>offset</code> в локальном состоянии страницы и передавайте <code>{ limit, offset }</code> в <code>useGetPokemonPageQuery</code>. Добавьте кнопки «Назад» и «Дальше». У границ отключайте нужную кнопку по <code>previous</code> и <code>next</code>.</li>
+    <li>Отрисуйте каталог через виджет списка и общий <code>Spinner</code>. При ошибке кнопка «Повторить» вызывает <code>refetch</code>. Для успешного пустого ответа покажите «Записей нет». В шапке списка отображайте диапазон текущей страницы, например «13–24 из …».</li>
+  </ol>
+  <p><strong>Логика JavaScript.</strong> <code>getPageWindow(offset, size)</code> получает смещение и количество записей в полученном <code>results</code>. Результат — <code>{ from, to }</code> с нумерацией от 1. Для пустого массива обе границы равны 0.</p>
+</div>
+<aside class="panel">
+  <h3>Критерии приёмки</h3>
+  <ul>
+    <li>При переходах вперёд и назад выбраны смещения 0, 12, 0. Сверьте параметры новых запросов в Network. При возврате данные могут прийти из кэша.</li>
+    <li>Тестовый последний ответ содержит 3 записи при <code>offset=24</code> и <code>count=27</code>. На экране «25–27 из 27», «Дальше» отключена.</li>
+    <li>Выключите сеть в DevTools и откройте страницу без готовых данных. Включите сеть и проверьте «Повторить».</li>
+  </ul>
+</aside>
+</div>
+<details><summary>Шаги в готовом шаблоне</summary>
+<ol>
+  <li>Укажите в <code>pokemon-api.ts</code> <code>build.query&lt;PokemonPageResponse, { limit: number; offset: number }&gt;</code>. Для параметров запроса используйте <code>params</code> по аналогии с пробным запросом из гайда.</li>
+  <li>В <code>catalog-page.tsx</code> заведите <code>offset</code> с начальным значением 0 и передайте его вместе с <code>limit</code> в сгенерированный хук.</li>
+  <li>Пока приходит ответ для нового аргумента, отображайте загрузку. Из <code>currentData</code> возьмите страницу для текущего смещения и передайте её в <code>AsyncPanel</code>. На ошибке передайте <code>refetch</code> как <code>onRetry</code>.</li>
+  <li>Подставьте в готовую панель диапазон из <code>getPageWindow</code>. Подключите обе кнопки к изменению смещения. Проверяйте границы по <code>next</code> и <code>previous</code> текущей страницы.</li>
+</ol>
+</details>
+<p class="source">В пиццерии найдите <code>categoryId</code>, <code>useGetPizzasQuery(categoryId)</code> и ветки рендера в <code>pages/menu-page/ui/menu-page.tsx</code>. Здесь локальный аргумент меняется при перелистывании. <a href="https://pokeapi.co/v2/openapi/operations/pokemon_list">PokéAPI · списки ресурсов</a> · <a href="https://pokeapi.co/v2#fair-use-policy">Правила кэширования и использования</a>.</p>
+</section>
+
+<section id="search" aria-labelledby="search-title">
+<h2 id="search-title">2. Поиск с защитой от запоздавшего ответа</h2>
+<p class="small">Перед работой <a href="#guide-submit">разберите обработчик формы и результат lazy-хука</a>.</p>
+<div class="grid">
+<div>
+  <p>Пользователь вводит точное имя из API, например <code>pikachu</code>, или числовой ID. Запрос отправляется по кнопке или Enter.</p>
+  <ol>
+    <li>В форме держите текст в <code>useState</code>. По <code>onSubmit</code> вызовите <code>preventDefault()</code>, нормализуйте значение и отправьте его через <code>trigger(key)</code> из <code>useLazyGetPokemonQuery()</code>. Запрос <code>getPokemon</code> использует <code>GET /api/v2/pokemon/{idOrName}/</code>. При пустом или неверном вводе покажите подсказку.</li>
+    <li>Покажите отдельные состояния «Ищем…», «Не найдено» для 404 и «Не удалось загрузить» для сбоя сети или сервера. После сбоя разрешите повторить отправленный запрос.</li>
+    <li>Выводите результат и статус для последнего отправленного аргумента. Для результата используйте <code>currentData</code> lazy-хука. Проверьте это тестовым API из задачи 6, где запрос A завершается после B.</li>
+  </ol>
+  <p><strong>Логика JavaScript.</strong> <code>normalizePokemonKey(raw)</code> обрезает внешние пробелы и приводит имя к нижнему регистру. В этой задаче имя начинается с латинской буквы и может содержать цифры и одиночные дефисы между частями. Допустим также положительный безопасный целочисленный ID. У него уберите ведущие нули. Для остальных строк верните <code>null</code>.</p>
+</div>
+<aside class="panel">
+  <h3>Критерии приёмки</h3>
+  <ul>
+    <li><code>" PIKACHU "</code> даёт <code>"pikachu"</code>, <code>"025"</code> даёт <code>"25"</code>, <code>"mr-mime"</code> сохраняется. Для <code>"mr mime"</code>, <code>"0"</code> и пустой строки запрос не отправляется.</li>
+    <li>В тестовом API отправьте запрос A, затем B. Сначала верните B, потом A. На экране остаётся B. Повторите, когда A вернул ошибку.</li>
+    <li>Проверьте 404 отдельно от сетевой ошибки. Сообщения должны подсказывать разные действия.</li>
+  </ul>
+</aside>
+</div>
+<details><summary>Шаги в готовом шаблоне</summary>
+<ol>
+  <li>Объявите <code>getPokemon</code> в <code>pokemon-api.ts</code>. Аргумент — строка. Чтобы проверить сам запрос, можно временно использовать <code>PokemonDto</code> и вывести имя отдельно. Для готового <code>PokemonCard</code> выполните преобразование из начала задачи 3, затем укажите <code>PokemonSummary</code> как тип результата endpoint.</li>
+  <li>В <code>search-page.tsx</code> форма и локальный текст уже есть. Обработайте сырое значение в <code>handleSubmit</code> и сохраните последний отправленный ключ, если будете использовать его для повтора.</li>
+  <li>Получите <code>[trigger, result]</code> из lazy-хука. При отправке вызовите <code>trigger</code> только с корректным ключом. Соберите <code>view</code> из <code>isUninitialized</code>, <code>isFetching</code>, <code>error</code> и <code>currentData</code>. Для повтора используйте тот же отправленный ключ.</li>
+  <li>Используйте готовый <code>PokemonCard</code> в успешной ветке. Для первой проверки достаточно <code>pikachu</code>, затем проверьте другой ключ и 404.</li>
+</ol>
+</details>
+<p class="source">В пиццерии найдите <code>useLazyGetOrderByIdQuery</code>, проверку ввода и вызов <code>trigger</code> в <code>pages/track-order-page/ui/track-order-page.tsx</code>. <a href="https://pokeapi.co/v2/openapi/operations/pokemon_retrieve">PokéAPI · данные по имени или ID</a> · <a href="https://redux.js.org/toolkit/rtk-query/api/created-api/hooks#uselazyquery">RTK Query · lazy-хуки</a>.</p>
+</section>
+
+<section id="details" aria-labelledby="details-title">
+<h2 id="details-title">3. Карточка с преобразованием ответа</h2>
+<p class="small">Перед работой <a href="#guide-arrays">попробуйте map, find и сортировку на коротком массиве</a>.</p>
+<div class="grid">
+<div>
+  <ol>
+    <li>Из списка переходите на <code>/pokemon/:key</code>. На странице прочитайте параметр и передайте его в <code>useGetPokemonQuery</code> для того же endpoint <code>getPokemon</code>, который используется в поиске. Для каталога достаточно имён, детали загружаются после открытия.</li>
+    <li>Из ответа извлеките <code>id</code>, <code>name</code>, типы и HP. Покажите типы в порядке <code>slot</code>. HP — значение <code>base_stat</code> у записи с <code>stat.name === 'hp'</code>.</li>
+    <li>Отдавайте карточке готовую модель через props. Подключите преобразование в <code>transformResponse</code> endpoint. При отсутствии HP покажите «Нет данных». Для кнопки предусмотрите <code>actions?: (pokemon: PokemonSummary) =&gt; ReactNode</code>. На странице деталей или в виджете передавайте в слот кнопку выбора, когда она будет готова.</li>
+  </ol>
+  <p><strong>Логика JavaScript.</strong> <code>toPokemonSummary(raw)</code> возвращает <code>{ id, name, types, hp }</code>. Поле <code>types</code> — массив строк, <code>hp</code> — число или <code>null</code>. Исходный объект и его массивы сохраняют значения и порядок.</p>
+</div>
+<aside class="panel">
+  <h3>Критерии приёмки</h3>
+  <ul>
+    <li>В тестовом ответе второй тип пришёл раньше первого. Карточка показывает первый тип раньше второго.</li>
+    <li>HP находится по имени, даже если стоит последним в массиве.</li>
+    <li>Тестовое значение HP <code>0</code> показывается как число. При отсутствии записи HP выводится «Нет данных».</li>
+  </ul>
+</aside>
+</div>
+<details><summary>Минимальный тестовый ответ</summary>
+  <pre><code>{
+  id: 17,
+  name: "example",
+  types: [
+    { slot: 2, type: { name: "flying" } },
+    { slot: 1, type: { name: "normal" } },
+  ],
+  stats: [
+    { base_stat: 50, stat: { name: "speed" } },
+    { base_stat: 0, stat: { name: "hp" } },
+  ],
+}</code></pre>
+  <p>Это учебные данные, сконструированные для проверки порядка и нулевого значения.</p>
+</details>
+<details><summary>Шаги в готовом шаблоне</summary>
+<ol>
+  <li>В <code>pokemon.types.ts</code> уже есть форма вложенного ответа <code>PokemonDto</code> и форма для интерфейса <code>PokemonSummary</code>. Напишите <code>toPokemonSummary</code> и сначала прогоните тесты на ноль, пропущенный HP и порядок типов.</li>
+  <li>В <code>getPokemon</code> передайте преобразование в <code>transformResponse</code>. Теперь и обычный, и lazy-хук этого endpoint возвращают модель карточки.</li>
+  <li>В <code>pokemon-page.tsx</code> замените демонстрационный объект на данные обычного хука. <code>key</code> уже читается из роутера. Для отсутствующего параметра можно использовать <code>skipToken</code>.</li>
+  <li>Оставьте общий <code>PokemonCard</code>. Сравните вывод при переходе с каталога и при прямом открытии адреса карточки.</li>
+</ol>
+</details>
+<p class="source">В пиццерии откройте <code>entities/pizza/ui/pizza-card.tsx</code> и <code>widgets/pizza-list/ui/pizza-list.tsx</code>. Найдите, как виджет передаёт кнопки в <code>actions</code>. Сверху добавьте преобразование ответа в модель. <a href="https://pokeapi.co/v2/openapi/operations/pokemon_retrieve">Структура ответа PokéAPI</a> · <a href="https://redux.js.org/toolkit/rtk-query/usage/customizing-queries#customizing-query-responses-with-transformresponse">RTK Query · transformResponse</a>.</p>
+</section>
+
+<section id="saved" aria-labelledby="saved-title">
+<h2 id="saved-title">4. Подборка с лимитом и восстановлением</h2>
+<p class="small">Перед работой <a href="#guide-redux">разберите слайс, селектор и чтение localStorage</a>.</p>
+<div class="grid">
+<div>
+  <p>Пользователь может выбрать до трёх записей. Сохраняйте только ID в общем Redux-слайсе. Счётчик в шапке и страница сравнения читают этот список из store.</p>
+  <ol>
+    <li>Создайте <code>entities/picked/model/picked.slice.ts</code> через <code>createSlice</code> и добавьте <code>pickedReducer</code> в <code>rootReducer</code> под ключом <code>picked</code>. Кнопка выбора отправляет действие через <code>useAppDispatch</code>, шапка и сравнение читают <code>state.picked.ids</code> через <code>useAppSelector</code>.</li>
+    <li>Вынесите функции работы с <code>localStorage</code> в отдельный модуль. Ключ — <code>pokemon-picked-v1</code>, формат — <code>{"version":1,"ids":[25,1]}</code>. Прочитайте начальные данные при запуске. Сохраняйте их при изменении ID через эффект в общем layout или подписку на store. В редьюсере оставьте логику обновления состояния.</li>
+    <li>В кнопке переключайте подпись «Добавить в подборку» / «Убрать». При заполнении подскажите, что сначала можно освободить место. При сбое записи оставьте выбор в памяти и сообщите, что он не восстановится после перезагрузки.</li>
+  </ol>
+  <p><strong>Логика JavaScript.</strong> <code>togglePicked(ids, id, limit)</code> возвращает <code>{ ids, status }</code> со статусом <code>added</code>, <code>removed</code> или <code>full</code>. Проверяйте удаление раньше лимита. Сохраняйте порядок добавления и исходный массив.</p>
+  <p><code>decodePicked(raw, limit)</code> принимает <code>string | null</code>. Для версии 1 верните первые <code>limit</code> уникальных положительных безопасных целых ID в исходном порядке. Некорректный JSON, неизвестная версия или поле <code>ids</code> другого типа дают пустой массив.</p>
+</div>
+<aside class="panel">
+  <h3>Критерии приёмки</h3>
+  <ul>
+    <li>Четвёртая запись при лимите 3 не добавляется. Уже выбранную запись можно убрать даже при заполнении.</li>
+    <li>После F5 восстановлены ID и порядок. Тестовая запись с дублями и строками очищается по контракту.</li>
+    <li>Повреждённая запись в хранилище оставляет интерфейс рабочим. Попробуйте добавить элемент после запуска.</li>
+  </ul>
+</aside>
+</div>
+<details><summary>Шаги в готовом шаблоне</summary>
+<ol>
+  <li>Добавьте <code>picked.slice.ts</code> под <code>entities/picked/model</code>. Подключите функцию <code>togglePicked</code> к действию с ID. В состоянии храните массив выбранных ID.</li>
+  <li>Вставьте редьюсер в <code>store.ts</code> по пометке <code>TODO 4</code>. Проверьте, что из <code>useAppSelector</code> виден <code>state.picked.ids</code>.</li>
+  <li>Добавьте кнопку под <code>features</code> и передайте её в слот <code>actions</code> карточки. Сначала проверьте изменение счётчика в <code>layout.tsx</code>, затем случай полного списка. Подпись кнопки можно вывести из того, есть ли ID в списке.</li>
+  <li>Добавьте отдельный модуль хранения и восстановите список до первого рендера. После успешной проверки добавьте запись при изменении ID и проверьте F5 и некорректный JSON.</li>
+</ol>
+</details>
+<p class="source">В пиццерии найдите <code>createSlice</code> в <code>entities/order/model/order.slice.ts</code>, отправку действия в <code>widgets/cart-panel/ui/cart-panel.tsx</code> и чтение значения в <code>pages/track-order-page/ui/track-order-page.tsx</code>. Для отдельного модуля хранения посмотрите на <code>shared/lib/auth/auth-token.ts</code>. <a href="https://redux.js.org/style-guide/#reducers-must-not-have-side-effects">Redux · редьюсеры и побочные эффекты</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN · localStorage</a>.</p>
+</section>
+
+<section id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">5. Сравнение при частичном сбое</h2>
+<p class="small">Перед работой <a href="#guide-errors">посмотрите пример с двумя независимыми ответами</a>.</p>
+<div class="grid">
+<div>
+  <p>Страница сравнения загружает детали только выбранных записей и показывает имя, типы и HP. Один запрос может завершиться ошибкой.</p>
+  <ol>
+    <li>Привяжите строки к ID из Redux. Вынесите строку в отдельный компонент и вызывайте <code>useGetPokemonQuery(String(id))</code> внутри неё. Для каждой строки выведите её статус и кнопку повтора при ошибке.</li>
+    <li>Показывайте успешные карточки во время загрузки других строк и при их сбое. Используйте уже подключённый endpoint деталей. Повтор с тем же аргументом может получить данные из кэша. Запросы по имени и по ID могут храниться под разными ключами.</li>
+    <li>Для расчёта соберите успешные ответы из существующего кэша. <code>pokemonApi.endpoints.getPokemon.select(String(id))</code> создаёт селектор для конкретного ID. Посчитайте разницу между максимальным и минимальным HP. Если измерений меньше двух, покажите «Недостаточно данных».</li>
+  </ol>
+  <p><strong>Логика JavaScript.</strong> Успешные записи с числом HP участвуют в расчёте, включая <code>0</code>. Строки без HP не участвуют. Для тренировки работы с промисами отдельно соберите отчёт из успешных и неуспешных ответов через <code>Promise.allSettled</code>, сохраняя соответствие между ID и результатом.</p>
+</div>
+<aside class="panel">
+  <h3>Критерии приёмки</h3>
+  <ul>
+    <li>Две строки с HP 35 и 45 и одна с ошибкой дают разницу 10, потому что 45 − 35 = 10.</li>
+    <li>При повторе из ошибки выходит только нужная строка. Две успешные карточки остаются видимыми.</li>
+    <li>Проверяйте пустую подборку и случай, когда HP найден только у одной записи.</li>
+  </ul>
+</aside>
+</div>
+<details><summary>Шаги в готовом шаблоне</summary>
+<ol>
+  <li>В <code>compare-page.tsx</code> замените <code>previewRows</code> на выбранные ID. Для пустого списка покажите переход в каталог.</li>
+  <li>Вынесите разметку одной строки в <code>ComparisonRow</code>. Передавайте туда ID и вызывайте <code>useGetPokemonQuery</code> в этом компоненте. Подключите <code>refetch</code> к уже свёрстанной кнопке повтора.</li>
+  <li>Для общего числа возьмите результаты из селекторов endpoint. Учтите только подходящие значения HP. Проверьте <a href="#compare-mock">локальный сценарий сбоя</a>.</li>
+</ol>
+</details>
+<p class="source"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled">MDN · Promise.allSettled</a> · <a href="https://redux.js.org/toolkit/rtk-query/api/created-api/endpoints#select">RTK Query · селектор endpoint</a>.</p>
+</section>
+
+<section id="qa" aria-labelledby="qa-title">
+<h2 id="qa-title">6. Приёмка и воспроизведение ошибок</h2>
+<p class="small">В архиве тестовый транспорт для поиска уже лежит в <code>checks/poke-race.ts</code>. Для временного подключения перенесите его в <code>src/shared/api</code> и подключите по инструкции ниже.</p>
+<div class="grid">
+<div>
+  <ol>
+    <li>Обменяйтесь проектами. Сосед проходит поиск, подборку и сравнение. Зафиксируйте один сбой или неудобство с шагами воспроизведения, ожиданием и результатом.</li>
+    <li>Воспроизведите один сценарий ниже на подставных данных. Преподаватель меняет одно условие при показе: лимит, порядок ответа, HTTP-статус или состав списка.</li>
+    <li>Исправьте проблему. Запустите тесты JavaScript и <code>npm run build</code>. В README оставьте команды запуска и короткий сценарий для повторной проверки.</li>
+  </ol>
+  <table>
+    <thead><tr><th scope="col">Что подставить</th><th scope="col">Что должно произойти</th></tr></thead>
+    <tbody>
+      <tr><td>A отправлен первым, приходит последним</td><td>Экран показывает B и его состояние</td></tr>
+      <tr><td>Последняя страница короче лимита</td><td>Диапазон учитывает фактическое число записей</td></tr>
+      <tr><td>Одна карточка сравнения возвращает 500</td><td>Остальные видны, у сбойной есть повтор</td></tr>
+      <tr><td>Недопустимый JSON в хранилище</td><td>Сайт открывается с пустой подборкой</td></tr>
+    </tbody>
+  </table>
+</div>
+<aside class="panel">
+  <h3>Что показать на сдаче</h3>
+  <p>Рабочий сценарий в браузере, один тест функции и одно изменение в коде на месте. Объясните, почему выбранные ID переживают изменение каталога, а устаревший ответ поиска не заменяет текущий.</p>
+  <h3>Что проверить в коде</h3>
+  <p>Найдите <code>Layout</code> и вложенные маршруты, один <code>baseApi</code> с <code>injectEndpoints</code>, типизированные хуки и <code>picked.slice.ts</code>. Проследите один путь от кнопки до счётчика в шапке и один путь от запроса до карточки.</p>
+</aside>
+</div>
+<details><summary>Заготовка тестового API для проверки порядка ответов</summary>
+  <p>Сохраните код в <code>poke-race.ts</code>. На время проверки поиска подставьте в <code>createApi</code> опцию <code>baseQuery: demoBaseQuery</code> и откройте экран поиска. Временные кнопки проверки пусть вызывают <code>finishB()</code>, <code>finishA()</code> и <code>finishA(true)</code>.</p>
+  <div class="copy"><button type="button">Копировать заготовку</button><span role="status"></span></div>
+  <pre tabindex="0"><code>import type { BaseQueryFn, FetchArgs } from '@reduxjs/toolkit/query'
+
+type DemoPokemon = { id: number; name: string; types: []; stats: [] }
+type DemoError = { status: number; data: string }
+type DemoResult = { data: DemoPokemon } | { error: DemoError }
+
+function deferred() {
+  let resolve!: (result: DemoResult) =&gt; void
+  const promise = new Promise&lt;DemoResult&gt;(done =&gt; {
+    resolve = done
+  })
+  return { promise, resolve }
+}
+
+const a = deferred()
+const b = deferred()
+
+export const demoBaseQuery: BaseQueryFn&lt;string | FetchArgs, unknown, DemoError&gt; =
+  async args =&gt; {
+    const url = typeof args === 'string' ? args : args.url
+    const key = url.split('/').filter(Boolean).at(-1)
+
+    if (key === 'bulbasaur') return a.promise
+    if (key === 'pikachu') return b.promise
+    return { error: { status: 404, data: 'Не найдено в тестовом наборе' } }
+  }
+
+export function finishB() {
+  b.resolve({ data: { id: 25, name: 'pikachu', types: [], stats: [] } })
+}
+
+export function finishA(fail = false) {
+  if (fail) {
+    a.resolve({ error: { status: 500, data: 'Тестовый сбой A' } })
+  } else {
+    a.resolve({ data: { id: 1, name: 'bulbasaur', types: [], stats: [] } })
+  }
+}</code></pre>
+  <p class="small">Отправьте поиск <code>bulbasaur</code>, затем <code>pikachu</code>. Нажмите кнопку B и дождитесь появления результата. Затем нажмите A. Повторите после перезагрузки, вызвав для A вариант с ошибкой. После теста верните обычный <code>baseQuery</code>. <a href="https://redux.js.org/toolkit/rtk-query/usage/customizing-queries">RTK Query · свой baseQuery</a>.</p>
+</details>
+<details id="compare-mock"><summary>Как воспроизвести частичный сбой сравнения</summary>
+  <ol>
+    <li>Сначала в обычном режиме добавьте в подборку ID 1, 4 и 25. Подборка должна восстановиться после перезагрузки.</li>
+    <li>В шаблоне скопируйте <code>checks/poke-compare.ts</code> в <code>src/shared/api</code>. В <code>base-api.ts</code> временно подставьте <code>baseQuery: compareDemoBaseQuery</code>. Перезагрузите <code>/compare</code>, чтобы начать с чистого кэша запросов.</li>
+    <li>Две строки показывают 35 и 45 HP, третья получает 500. Разница равна 10. Нажмите «Повторить» в третьей строке. Она получает 50 HP, новая разница равна 15. Верните обычный <code>baseQuery</code>.</li>
+  </ol>
+  <p class="small">Подставные значения выбраны для проверки вычислений. Этот транспорт обслуживает запросы деталей по ID 1, 4 и 25.</p>
+</details>
+</section>
+
+<section id="bonus" aria-labelledby="bonus-title">
+<h2 id="bonus-title">Бонус. Мутация и обновление кэша</h2>
+<p class="small">Перед работой <a href="#guide-tags">проследите пару тегов из API корзины</a>.</p>
+<div class="grid">
+<div>
+  <p>Сделайте учебные заметки к карточке. Данные заметок живут в памяти тестового приложения. Для чтения и записи определите два endpoint в том же <code>baseApi</code> с <code>queryFn</code>.</p>
+  <ol>
+    <li><code>getNote(id)</code> читает заметку и объявляет <code>providesTags</code> для пары <code>{ type: 'Note', id }</code>.</li>
+    <li><code>saveNote({ id, text })</code> задайте через <code>build.mutation</code>. Она сохраняет текст в отдельный тестовый модуль и после успеха инвалидирует тот же тег. Добавьте <code>'Note'</code> в <code>tagTypes</code> базового API.</li>
+    <li>Откройте блок чтения и форму в двух компонентах. Сохраните текст из формы и проследите, когда активный запрос <code>getNote(id)</code> присылает новое значение.</li>
+  </ol>
+</div>
+<aside class="panel">
+  <h3>Критерии приёмки</h3>
+  <ul>
+    <li>После сохранения активная карточка получает новую заметку.</li>
+    <li>Кэш заметки для другого ID продолжает отображать её собственный текст.</li>
+    <li>При тестовом сбое сохранения интерфейс показывает ошибку, предыдущая заметка остаётся доступной.</li>
+  </ul>
+</aside>
+</div>
+<p class="source">В пиццерии откройте <code>entities/cart/api/cart-api.ts</code> и сравните тег <code>Cart</code> у <code>getCart</code> и <code>addToCart</code>. В учебной задаче идёт изменение тестовой заметки вместо изменения корзины на сервере. <a href="https://redux.js.org/toolkit/rtk-query/usage/automated-refetching">RTK Query · повторный запрос по тегам</a>.</p>
+</section>
+
+<section id="tests" aria-labelledby="tests-title">
+<h2 id="tests-title">Тесты функций JavaScript</h2>
+<p>В готовом шаблоне оба файла уже находятся в <code>checks</code>. Запустите <code>npm run test:logic</code> из корня проекта.</p>
+<p>Если вы начали со своего проекта, создайте рядом два файла. В <code>poke-logic.mjs</code> объявите и экспортируйте пять функций по контрактам задач 1–4. В <code>poke-logic.test.mjs</code> вставьте тесты ниже и запустите <code>node --test poke-logic.test.mjs</code> из этой папки. Пока функция в работе, оставьте в её теле <code>throw new Error('TODO')</code>. Так тесты запустятся и покажут, какие функции ещё нужно закончить.</p>
+<details>
+<summary>Код для файла poke-logic.test.mjs</summary>
+<div class="copy"><button type="button">Копировать тесты</button><span role="status"></span></div>
+<pre tabindex="0"><code>import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  getPageWindow,
+  normalizePokemonKey,
+  toPokemonSummary,
+  togglePicked,
+  decodePicked,
+} from './poke-logic.mjs'
+
+test('неполная страница и пустой список', () =&gt; {
+  assert.deepEqual(getPageWindow(24, 3), { from: 25, to: 27 })
+  assert.deepEqual(getPageWindow(24, 0), { from: 0, to: 0 })
+})
+
+test('нормализация имени и ID', () =&gt; {
+  assert.equal(normalizePokemonKey(' PIKACHU '), 'pikachu')
+  assert.equal(normalizePokemonKey('025'), '25')
+  assert.equal(normalizePokemonKey('mr-mime'), 'mr-mime')
+  for (const raw of ['', 'mr mime', '0', '99999999999999999']) {
+    assert.equal(normalizePokemonKey(raw), null)
+  }
+})
+
+test('сводка сохраняет нулевой HP и сортирует копию типов', () =&gt; {
+  const raw = {
+    id: 17,
+    name: 'example',
+    types: [
+      { slot: 2, type: { name: 'flying' } },
+      { slot: 1, type: { name: 'normal' } },
+    ],
+    stats: [
+      { base_stat: 50, stat: { name: 'speed' } },
+      { base_stat: 0, stat: { name: 'hp' } },
+    ],
+  }
+  const before = structuredClone(raw)
+  assert.deepEqual(toPokemonSummary(raw), {
+    id: 17, name: 'example', types: ['normal', 'flying'], hp: 0,
+  })
+  assert.deepEqual(raw, before)
+  assert.equal(toPokemonSummary({ ...raw, stats: [] }).hp, null)
+})
+
+test('лимит и удаление в заполненной подборке', () =&gt; {
+  const ids = [25, 1, 4]
+  assert.deepEqual(togglePicked(ids, 7, 3), { ids: [25, 1, 4], status: 'full' })
+  assert.deepEqual(togglePicked(ids, 1, 3), { ids: [25, 4], status: 'removed' })
+  assert.deepEqual(togglePicked([25, 4], 7, 3), { ids: [25, 4, 7], status: 'added' })
+  assert.deepEqual(ids, [25, 1, 4])
+})
+
+test('восстановление только валидных уникальных ID', () =&gt; {
+  assert.deepEqual(decodePicked(null, 3), [])
+  assert.deepEqual(decodePicked('{broken', 3), [])
+  assert.deepEqual(decodePicked('{"version":3,"ids":[25]}', 3), [])
+  assert.deepEqual(decodePicked('{"version":1,"ids":25}', 3), [])
+  assert.deepEqual(
+    decodePicked('{"version":1,"ids":[25,25,"1",-2,4,7,9]}', 3),
+    [25, 4, 7],
+  )
+})</code></pre>
+</details>
+<p>Добавьте свой тест с новым значением или последовательностью. На зачёте покажите, какой сбой он мог бы обнаружить.</p>
+<p class="source"><a href="https://nodejs.org/api/test.html">Node.js · встроенный запуск тестов</a>.</p>
+</section>
+<footer><a href="#top">К началу</a></footer>
+</main>
+<script>
+document.querySelectorAll('.copy button').forEach(button => {
+  button.addEventListener('click', async () => {
+    const section = button.closest('details')
+    const code = section.querySelector('pre code')
+    const status = button.parentElement.querySelector('[role="status"]')
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      status.textContent = 'Скопировано.'
+    } catch {
+      const selection = window.getSelection()
+      if (selection) {
+        const range = document.createRange()
+        range.selectNodeContents(code)
+        selection.removeAllRanges()
+        selection.addRange(range)
+      }
+      status.textContent = 'Код выделен. Нажмите Ctrl+C или ⌘C.'
+    }
+  })
+})
+</script>
+</body></html>

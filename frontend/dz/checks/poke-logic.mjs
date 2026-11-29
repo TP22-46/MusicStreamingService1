@@ -1,0 +1,5 @@
+export function getPageWindow(offset, count) { return count <= 0 ? {from:0,to:0} : {from:offset+1,to:offset+count}; }
+export function normalizePokemonKey(raw) { const s=String(raw??'').trim().toLowerCase(); if (/^[0-9]+$/.test(s)) { const n=Number(s); return Number.isSafeInteger(n)&&n>0?String(n):null; } return /^[a-z0-9-]+$/.test(s)&&s.length>0?s:null; }
+export function toPokemonSummary(raw) { return {id:raw.id,name:raw.name,types:[...(raw.types??[])].sort((a,b)=>a.slot-b.slot).map(x=>x.type.name),hp:raw.stats?.find(x=>x.stat.name==='hp')?.base_stat??null}; }
+export function togglePicked(ids,id,limit) { if(ids.includes(id)) return {ids:ids.filter(x=>x!==id),status:'removed'}; if(ids.length>=limit)return {ids:[...ids],status:'full'}; return {ids:[...ids,id],status:'added'}; }
+export function decodePicked(raw,limit) { try {const x=JSON.parse(raw);if(x?.version!==1||!Array.isArray(x.ids))return [];return [...new Set(x.ids.filter(n=>Number.isSafeInteger(n)&&n>0))].slice(0,limit);}catch{return [];} }
