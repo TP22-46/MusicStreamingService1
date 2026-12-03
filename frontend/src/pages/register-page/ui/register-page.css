@@ -1,0 +1,41 @@
+/* Страница регистрации: узкая форма по центру (стиль как у страницы входа) */
+.register-page {
+  max-width: 380px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+.register-pagetitle {
+  margin: 0 0 20px;
+  font-size: 26px;
+}
+
+.register-pageform .btn {
+  width: 100%;
+}
+
+.register-pageerror {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: #fbeae7;
+  color: var(--color-danger);
+  font-size: 14px;
+}
+
+.register-pagehint {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.register-pagehint a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-pagehint a:hover {
+  text-decoration: underline;
+}

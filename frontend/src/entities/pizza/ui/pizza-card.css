@@ -57,6 +57,36 @@
   flex-grow: 1; /* прижимает кнопки к низу карточки при разной длине текста */
 }
 
+/* Сегмент-контрол размеров: «полоса» из кнопок 25/30/35 см */
+.pizza-card__sizes {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px;
+  border-radius: 10px;
+  background-color: #f6ead9; /* тёплая «тестовая» подложка */
+}
+
+.pizza-card__size {
+  flex: 1; /* сегменты делят ширину поровну */
+  padding: 6px 4px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Активный сегмент — белая «таблетка» с акцентным текстом */
+.pizza-card__size--active {
+  background-color: var(--color-card);
+  color: var(--color-accent);
+  box-shadow: 0 1px 4px rgba(45, 27, 14, 0.12);
+}
+
 .pizza-card__unavailable {
   margin: 8px 0 0;
   font-size: 13px;

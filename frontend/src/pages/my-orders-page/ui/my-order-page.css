@@ -1,0 +1,33 @@
+/* Страница «Мои заказы»: карточки заказов в одну колонку, по центру */
+.my-orders-page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.my-orders-page__title {
+  margin: 0 0 20px;
+  font-size: 26px;
+}
+
+.my-orders-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.my-orders-page__empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 48px 0;
+}
+
+.my-orders-page__error {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--color-text-muted);
+}
+
+.my-orders-page__error p {
+  margin: 0 0 16px;
+  font-size: 16px;
+}

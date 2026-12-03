@@ -1,0 +1,102 @@
+/* Карточка заказа: белая, со скруглением и тенью — в стиле карточек пицц */
+.order-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.order-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.order-card__number {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.order-card__date {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Шаги статуса: Принят → Готовится → Курьер в пути → Доставлен */
+.order-card__steps {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap; /* на узком экране шаги переносятся на вторую строку */
+  counter-reset: step;
+}
+
+.order-card__step {
+  flex: 1;
+  min-width: 100px;
+  padding: 6px 10px;
+  border-radius: 999px; /* «таблетка» */
+  background-color: #f6ead9;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Пройденные и текущий шаг — акцентные */
+.order-card__step--active {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.order-card__items {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Позиция: «Пепперони, 30 см × 2» слева, цена справа */
+.order-card__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0e2d0;
+}
+
+.order-card__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.order-card__item-price {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.order-card__delivery {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.order-card__comment {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.order-card__total {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-accent);
+}

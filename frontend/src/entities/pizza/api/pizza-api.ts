@@ -1,13 +1,14 @@
-import { baseApi } from "@/shared/api";
-import type { Pizza } from "@/entities/pizza/model/pizza.types";
+import { baseApi } from '@/shared/api'
+import type { Pizza } from "@/entities/pizza"
 
-export const pizzaApi = baseApi.injectEndpoints({
-  endpoints: (build) => ({
-    getPizzas: build.query<Pizza[], void>({
-      query: () => '/pizzas',
-      providesTags: ['Pizza'],
-    }),
-  }),
-});
+const pizzaApi = baseApi.injectEndpoints({
+    endpoints: (build) => ({
+        getPizzas: build.query<Pizza[], number | undefined>({
+            query: (categoryId) =>
+                categoryId === undefined ? '/pizzas' : `/pizzas?categoryId=${categoryId}`,
+            providesTags: ['Pizzas'],
+        }),
+    })
+})
 
-export const { useGetPizzasQuery } = pizzaApi;
+export const { useGetPizzasQuery } = pizzaApi

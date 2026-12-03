@@ -1,0 +1,64 @@
+/* Модалка успешного заказа: номер, позиции и итог поверх общего Modal */
+.order-success__number {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.order-success__items {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Позиция заказа: «название × количество» слева, цена справа */
+.order-success__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0e2d0; /* тонкий разделитель, как в корзине */
+}
+
+.order-success__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.order-success__price {
+  flex-shrink: 0; /* цена не переносится и не сжимается */
+  color: var(--color-text-muted);
+}
+
+.order-success__total {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Кнопка «Отлично!» + ссылка на трекинг заказа */
+.order-success__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-success__actions .btn {
+  flex: 1;
+}
+
+.order-success__track-link {
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.order-success__track-link:hover {
+  text-decoration: underline;
+}

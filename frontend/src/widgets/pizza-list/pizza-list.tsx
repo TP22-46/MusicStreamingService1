@@ -21,14 +21,14 @@ export function PizzaList({ pizzas }: PizzaListProps) {
         <PizzaCard
           key={pizza.id}
           pizza={pizza}
-          actions={
+          actions={(variant) => (
             // Кнопка сама решит, что отправить на бэкенд:
             // pizzaId или pizzaVariantId (см. add-to-cart-button.tsx)
             <AddToCartButton
-              pizza={pizza}
+              pizzaVariantId={variant.id}
               disabled={!pizza.isAvailable} // нет в наличии — в корзину не добавить
             />
-          }
+          )}
         />
       ))}
     </div>

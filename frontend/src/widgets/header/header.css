@@ -30,7 +30,8 @@
 }
 
 .app-header__nav a,
-.app-header__mobile-nav a {
+.app-header__mobile-nav a,
+.app-header__mobile-nav button {
   color: var(--color-text-muted);
   text-decoration: none;
   font-size: 15px;
@@ -46,6 +47,42 @@
 .app-header__nav a.active,
 .app-header__mobile-nav a.active {
   color: var(--color-accent);
+}
+
+.app-header__auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-header__user {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-header__login {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-header__login:hover {
+  text-decoration: underline;
+}
+
+.app-header__logout {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.app-header__logout:hover {
+  color: var(--color-danger);
 }
 
 /* Бургер-кнопка: на десктопе скрыта */
@@ -68,11 +105,15 @@
   border-top: 1px solid #f0e2d0;
 }
 
+.app-header__mobile-nav button {
+  text-align: left;
+}
 
 /* ≤768px: десктопная навигация прячется, появляется бургер */
 @media (max-width: 768px) {
-  .app-header__nav {
-    display: none; /* навигация переезжает в бургер-панель */
+  .app-header__nav,
+  .app-header__auth {
+    display: none; /* вход/выход тоже переезжает в бургер-панель */
   }
 
   .app-header__burger {

@@ -1,0 +1,33 @@
+/* Чипы категорий: горизонтальная строка «таблеток» */
+.category-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap; /* много категорий — переносятся на вторую строку */
+  margin-bottom: 20px;
+}
+
+.category-chips__chip {
+  padding: 8px 16px;
+  border: 1px solid #e3d5c3;
+  border-radius: 999px; /* «таблетка» */
+  background-color: var(--color-card);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.category-chips__chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Выбранный чип — акцентный */
+.category-chips__chip--active,
+.category-chips__chip--active:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}

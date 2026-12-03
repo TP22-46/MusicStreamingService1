@@ -1,0 +1,68 @@
+/* Форма оформления заказа внутри модалки */
+.checkout-form__group {
+  margin: 0 0 14px;
+  padding: 0;
+  border: none; /* убираем стандартную рамку fieldset */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkout-form__legend {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* Радиокнопка с подписью в одну строку */
+.checkout-form__radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Акцентный цвет радиокнопок — в палитру приложения */
+.checkout-form__radio input {
+  accent-color: var(--color-accent);
+}
+
+.checkout-form__comment {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.checkout-form__textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e3d5c3;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: #fff;
+  resize: vertical; /* можно тянуть только по вертикали, чтобы не ломать окно */
+}
+
+.checkout-form__textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.checkout-form__error {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--color-danger);
+}
+
+.checkout-form__actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Обе кнопки делят ширину формы поровну */
+.checkout-form__actions .btn {
+  flex: 1;
+}
